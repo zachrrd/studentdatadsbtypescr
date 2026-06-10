@@ -8,25 +8,24 @@ const studentsData = [
     { name: "Hendra Kurniawan", class: "Full Stack A", score: 79 },
     { name: "Indah Permata", class: "Backend Core", score: 85 },
     { name: "Kevin Sanjaya", class: "Full Stack B", score: 72 },
-    { name: "Larasati Putri", class: "Backend Core", score: 90 }
+    { name: "Larasati Putri", class: "Backend Core", score: 90 },
 ];
-
 const tableBody = document.getElementById("nilai-siswa");
 const searchInput = document.getElementById("search-input");
 const averageContainer = document.getElementById("average-score");
-
 function renderData(students) {
     if (students.length === 0) {
         tableBody.innerHTML = `<tr><td colspan="4" style="text-align: center;">Siswa tidak ditemukan</td></tr>`;
         averageContainer.innerText = "0";
         return;
     }
-
-    const tableRows = students.map((student, index) => {
+    const tableRows = students
+        .map((student, index) => {
         let scoreClass = "score-green";
-        if (student.score < 85 &&  student.score >= 75) scoreClass = "score-yellow";
-        if (student.score < 75) scoreClass = "score-red";
-
+        if (student.score < 85 && student.score >= 75)
+            scoreClass = "score-yellow";
+        if (student.score < 75)
+            scoreClass = "score-red";
         return `
             <tr>
                 <td>${index + 1}</td>
@@ -35,22 +34,21 @@ function renderData(students) {
                 <td><span class="badge-score ${scoreClass}">${student.score}</span></td>
             </tr>
         `;
-    }).join("");
-
+    })
+        .join("");
     tableBody.innerHTML = tableRows;
-
     const totalScore = students.reduce((sum, student) => sum + student.score, 0);
     const average = totalScore / students.length;
-
     averageContainer.innerText = average.toFixed(1);
 }
-
 searchInput.addEventListener("input", (event) => {
-    const keyword = event.target.value.toLowerCase();
-
-    const filteredStudents = studentsData.filter(student => {
+    const target = event.target;
+    const keyword = target.value.toLowerCase();
+    const filteredStudents = studentsData.filter((student) => {
         return student.name.toLowerCase().includes(keyword);
     });
     renderData(filteredStudents);
 });
 renderData(studentsData);
+export {};
+//# sourceMappingURL=script.js.map
